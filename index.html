@@ -278,7 +278,7 @@
         <div class="m-step"><b>3</b><div>Check items off as you go, print it, or keep it on your phone while you host.</div></div>
       </div>
       <div class="trust-row">
-        <div class="trust-item"><b>Nothing guessed</b>Every standard cited comes from a recognised source (CPSC, FDA/FSIS, HSE UK, NOAA, NIOSH).</div>
+        <div class="trust-item"><b>Sources shown</b>Every standard names its source: a recognised body such as CPSC, FDA/FSIS, HSE UK, NOAA or NIOSH, or "general best practice" where no single rule applies.</div>
         <div class="trust-item"><b>Fully private</b>Nothing you enter ever leaves this device. No account, no tracking.</div>
         <div class="trust-item"><b>Yours for good</b>One file, every future gathering. No subscription, no app to maintain.</div>
       </div>
@@ -542,13 +542,13 @@
 
   // ---------- toggle definitions ----------
   var TOGGLES = [
-    {id:'fire', label:'Open flame or cooking fire', desc:'Braai, fire pit, candles, unity candle, fireworks, sparklers'},
-    {id:'generator', label:'Generator or backup power', desc:'Petrol/diesel generator, gas heater, load-shedding setup'},
-    {id:'water', label:'Water feature', desc:'Pool, dam, river, paddling pool'},
+    {id:'fire', label:'Open flame or cooking fire', desc:'Barbecue, fire pit, candles, unity candle, fireworks, sparklers'},
+    {id:'generator', label:'Generator or backup power', desc:'Petrol/diesel generator, gas heater, power-cut setup'},
+    {id:'water', label:'Water feature', desc:'Pool, pond, river, paddling pool'},
     {id:'children', label:'Children present', desc:'Includes toddlers and young children'},
     {id:'elderly', label:'Elderly or mobility-limited guests', desc:'Reduced mobility, balance, or vision'},
     {id:'inflatable', label:'Bouncy castle or inflatable', desc:'Any inflatable play equipment'},
-    {id:'food', label:'Food will be served', desc:'Potluck, buffet, braai, or catered'},
+    {id:'food', label:'Food will be served', desc:'Potluck, buffet, barbecue, or catered'},
     {id:'alcohol', label:'Alcohol will be served', desc:'Any alcoholic drinks available to guests'},
     {id:'electrical', label:'Decor lighting or sound equipment', desc:'Fairy lights, extension cords, speakers, extra power draw'},
     {id:'pets', label:'Pets or animals present', desc:'Host or guest animals on site'},
@@ -591,11 +591,11 @@
         id:'fire', title:'Open flame & cooking fire',
         why:'Open flames near tents, decorations, or dry vegetation are a leading cause of event fires. Most hosts plan the fire itself, not the clearance around it.',
         standards:[
-          {text:'Keep open-flame cooking (braai, BBQ, fire pit) at least <b>6 m (20 ft)</b> from any tent, marquee, or temporary structure.', cite:'International Fire Code (IFC 2018) sections 3106.5.1 and 3107.4. Confirm exact distances with your local fire authority for public or large events.'},
+          {text:'Keep open-flame cooking (barbecue, fire pit) at least <b>6 m (20 ft)</b> from any tent, marquee, or temporary structure.', cite:'International Fire Code (IFC 2018) sections 3106.5.1 and 3107.4. Confirm exact distances with your local fire authority for public or large events.'},
           {text:'Keep all cooking and heat sources at least <b>3 m (10 ft)</b> from exits, walkways, and combustible materials.', cite:'International Fire Code (IFC 2018) section 3107.12.3.1. Confirm with your local fire authority.'}
         ],
         checklist:[
-          'Fire/braai positioned with clear space on all sides, away from tents, decor, and dry grass',
+          'Fire/barbecue positioned with clear space on all sides, away from tents, decor, and dry grass',
           'A working fire extinguisher or bucket of sand/water kept within reach of the fire',
           'Candles and unity candles placed on stable, heat-resistant surfaces, away from fabric or hair',
           'No open flame left unattended at any point, even briefly',
@@ -608,10 +608,10 @@
     if(state.generator){
       mods.push({
         id:'generator', title:'Generator & backup power',
-        why:'Carbon monoxide is invisible and odourless. It is one of the most common causes of preventable death at gatherings using generators or braais for backup power, and almost nobody connects "generator at my party" with this risk.',
+        why:'Carbon monoxide is invisible and odourless. It is one of the most common causes of preventable death at gatherings using generators or barbecues for backup power, and almost nobody connects "generator at my party" with this risk.',
         standards:[
           {text:'Run generators at least <b>6 m (20 ft)</b> from the home or any occupied structure, with exhaust directed away from windows, doors, and vents.', cite:'US Consumer Product Safety Commission (CPSC), Generator & CO Safety guidance.'},
-          {text:'Never run a generator, gas braai, or fuel-burning heater inside a garage, tent, marquee, or any partly enclosed space, even with doors open.', cite:'CPSC; consistent with international carbon monoxide safety guidance.'},
+          {text:'Never run a generator, gas barbecue, or fuel-burning heater inside a garage, tent, marquee, or any partly enclosed space, even with doors open.', cite:'CPSC; consistent with international carbon monoxide safety guidance.'},
           {text:'Install or bring a battery-powered CO alarm for indoor spaces near the event, and test it before guests arrive.', cite:'CPSC guidance on portable generator use.'}
         ],
         checklist:[
@@ -878,10 +878,10 @@
         id:'overnight', title:'Overnight stay or multi-day event',
         why:'Fire, carbon monoxide, and supervision risks don\'t pause overnight, but everyone\'s attention does, which is exactly when they matter most.',
         standards:[
-          {text:'Never leave a fire, braai, gas heater, or generator running unattended near sleeping guests or tents overnight.', cite:'General fire and carbon-monoxide safety practice, consistent with CPSC generator guidance.'}
+          {text:'Never leave a fire, barbecue, gas heater, or generator running unattended near sleeping guests or tents overnight.', cite:'General fire and carbon-monoxide safety practice, consistent with CPSC generator guidance.'}
         ],
         checklist:[
-          'All open flames, braais, and generators fully extinguished or shut down before anyone sleeps',
+          'All open flames, barbecues, and generators fully extinguished or shut down before anyone sleeps',
           'A working smoke and/or CO alarm in any indoor sleeping space',
           'Sleeping areas kept clear of the cooking/fire area and generator',
           'A responsible adult identified for each overnight group of children',
@@ -1432,5 +1432,6 @@
 </script>
 <!-- ===== end Data Safety Notice ===== -->
 
+<script>/* offline helper */if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
 </body>
 </html>
